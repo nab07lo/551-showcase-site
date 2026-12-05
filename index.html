@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Product Showcase – 551 Growth Lab</title>
+<meta name="theme-color" content="#FF585C">
+<meta name="description" content="Five products, five worlds. A scrolling product showcase by 551 Growth Lab.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FF585C;--tint:#FF7B7E;--line:rgba(1,43,74,.22);--ink:#01548B;--body:#012B4A;--btnBg:#01548B;--btnFg:#FFFFFF;--t:.9s ease}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--body);transition:background-color var(--t),color var(--t);overflow-x:clip}
+a{color:inherit}a:hover{opacity:.85}
+img{display:block}
+.wrap{max-width:1320px;margin:0 auto;padding-left:40px;padding-right:40px}
+.ink{color:var(--ink);transition:color var(--t)}
+.display{font-family:Anton,sans-serif;font-weight:400;line-height:.94;margin:0}
+.kicker{margin:0;font-weight:800;font-size:13px;letter-spacing:.2em}
+.lead{margin:0;font-size:18px;line-height:1.6}
+.btn{text-decoration:none;display:inline-flex;align-items:center;min-height:52px;padding:0 26px;border-radius:999px;font-weight:800;font-size:15px;background:var(--btnBg);color:var(--btnFg);transition:transform .2s,background-color var(--t),color var(--t)}
+.btn.ghost{background:transparent;color:inherit;border:1.5px solid currentColor}
+.btn:hover{transform:translateY(-2px)}.btn:active{transform:scale(.97)}
+header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding-top:26px;padding-bottom:26px}
+header .logo{text-decoration:none;font-family:Anton,sans-serif;font-size:26px;letter-spacing:.03em}
+header nav{display:flex;flex-wrap:wrap;align-items:center;gap:30px;font-weight:600;font-size:15px}
+header nav a{text-decoration:none}
+header nav .btn{min-height:44px;padding:0 22px}
+.intro{padding-top:72px;padding-bottom:40px;display:flex;flex-direction:column;align-items:center;gap:22px;text-align:center}
+.intro h1{font-size:clamp(3.4rem,9vw,9rem);line-height:.92}
+.nudge{margin-top:12px;display:grid;place-items:center;width:52px;height:52px;border-radius:50%;border:1.5px solid currentColor;animation:nudge 1.6s ease-in-out infinite}
+.scrolly{display:flex;flex-wrap:wrap;gap:40px}
+.steps{flex:1 1 420px;min-width:0}
+.step{min-height:50rem;display:flex;flex-direction:column;justify-content:center;gap:22px;opacity:.22;transform:translateX(-14px);transition:opacity .6s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
+.step.on{opacity:1;transform:none}
+.step h2{font-size:clamp(3.2rem,6.6vw,6.6rem);text-transform:uppercase;white-space:pre-line}
+.step .row{display:flex;flex-wrap:wrap;gap:10px}
+.stage-col{flex:1 1 520px;min-width:0}
+.stage{position:sticky;top:2rem;height:46rem}
+.word{position:absolute;left:0;right:0;top:50%;margin-top:-9rem;text-align:center;font-family:Anton,sans-serif;font-size:15rem;line-height:1;white-space:nowrap;color:var(--tint);opacity:0;transform:translateY(80px);transition:opacity .7s ease,transform .9s cubic-bezier(.2,.8,.2,1),color var(--t)}
+.word.before{transform:translateY(-80px)}
+.word.on{opacity:1;transform:none}
+.disc{position:absolute;left:50%;top:50%;width:31rem;height:31rem;margin:-15.5rem 0 0 -15.5rem;border-radius:50%;background:var(--tint);transition:background-color var(--t)}
+.orbit{position:absolute;left:50%;top:50%;width:36rem;height:36rem;margin:-18rem 0 0 -18rem;border-radius:50%;border:1.5px solid var(--line);transition:border-color var(--t);animation:spin 50s linear infinite}
+.orbit span{position:absolute;top:-7px;left:50%;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--ink);transition:background-color var(--t)}
+.float{position:absolute;inset:0;animation:floaty 6s ease-in-out infinite}
+.prod{position:absolute;left:50%;top:50%;height:31rem;max-width:100%;object-fit:contain;filter:drop-shadow(0 30px 40px rgba(0,0,0,.22));opacity:0;transform:translate(-50%,-5%) scale(.6) rotate(24deg);transition:opacity .6s ease,transform 1s cubic-bezier(.2,.9,.25,1.05)}
+.prod.before{transform:translate(-50%,-95%) scale(.6) rotate(-24deg)}
+.prod.on{opacity:1;transform:translate(-50%,-50%) scale(1) rotate(-4deg)}
+.dots{position:absolute;right:0;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:12px}
+.dots a{display:block;width:12px;height:12px;border-radius:999px;background:var(--ink);opacity:.35;transition:height .5s,opacity .5s,background-color var(--t)}
+.dots a.on{height:40px;opacity:1}
+.marquee{margin-top:60px;border-top:1.5px solid var(--line);border-bottom:1.5px solid var(--line);transition:border-color var(--t);overflow:hidden;padding:18px 0;white-space:nowrap}
+.marquee div{display:inline-block;animation:marquee 34s linear infinite;font-family:Anton,sans-serif;font-size:26px;letter-spacing:.06em}
+.creatives{padding-top:100px;padding-bottom:100px;display:flex;flex-wrap:wrap;align-items:center;gap:56px}
+.creatives .txt{flex:1 1 380px;min-width:0;display:flex;flex-direction:column;gap:22px}
+.creatives h2{font-size:clamp(2.6rem,4.6vw,4.2rem);line-height:1}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pill{min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--body);font:800 12px Inter,sans-serif;letter-spacing:.1em;cursor:pointer;transition:background-color var(--t),color var(--t),border-color var(--t)}
+.pill.on{background:var(--btnBg);color:var(--btnFg);border-color:var(--btnBg)}
+.tabs{display:flex;flex-direction:column;gap:10px}
+.tab{display:flex;align-items:center;gap:14px;min-height:56px;padding:0 22px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--body);font:700 16px Inter,sans-serif;text-align:left;cursor:pointer;transition:background-color .4s,color .4s,border-color .4s}
+.tab.on{background:var(--btnBg);color:var(--btnFg);border-color:var(--btnBg)}
+.tab b{font-family:Anton,sans-serif;font-weight:400;font-size:20px}
+.deck{flex:1 1 520px;min-width:0;position:relative;height:38rem}
+.deck .disc{width:30rem;height:30rem;margin:-15rem 0 0 -15rem}
+.card{position:absolute;left:50%;top:50%;width:21rem;height:26.25rem;margin:-13.125rem 0 0 -10.5rem;object-fit:cover;border-radius:24px;box-shadow:0 28px 56px rgba(0,0,0,.22);opacity:0;transform:translateY(60px) scale(.75);transition:transform .8s cubic-bezier(.2,.8,.2,1),opacity .6s ease}
+.catalog{background:#FBF8F2;color:#1C1C1C;padding:100px 0}
+.catalog .head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px;margin-bottom:40px}
+.catalog h2{font-size:clamp(2.6rem,4.6vw,4.2rem);line-height:1}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
+.tile{text-decoration:none;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;gap:16px;min-height:380px;padding:24px;border-radius:28px;transition:transform .4s cubic-bezier(.2,.8,.2,1),box-shadow .4s}
+.tile:hover{transform:translateY(-8px);box-shadow:0 26px 50px rgba(0,0,0,.16)}
+.tile .c{position:absolute;left:50%;top:46%;width:220px;height:220px;margin:-110px 0 0 -110px;border-radius:50%}
+.tile img{position:relative;height:210px;object-fit:contain;align-self:center;filter:drop-shadow(0 16px 20px rgba(0,0,0,.2));transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.tile:hover img{transform:scale(1.06) rotate(-3deg)}
+.tile span{position:relative}
+.contact{padding:110px 0}
+.contact .in{max-width:1000px;margin:0 auto;display:flex;flex-direction:column;align-items:center;gap:26px;text-align:center}
+.contact h2{font-size:clamp(2.8rem,6vw,5.4rem);line-height:1}
+footer{border-top:1.5px solid var(--line);transition:border-color var(--t);padding:24px 40px 36px;text-align:center;font-size:13px;font-weight:600}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+@keyframes marquee{to{transform:translateX(-50%)}}
+@keyframes nudge{0%,100%{transform:translateY(0)}50%{transform:translateY(8px)}}
+@media (max-width:900px){
+  .wrap{padding-left:22px;padding-right:22px}
+  .scrolly{flex-direction:column-reverse;gap:0}
+  .stage-col{flex:none;position:sticky;top:0;z-index:2;height:46vh;background:var(--bg);transition:background-color var(--t)}
+  .stage{position:relative;top:0;height:46vh;transform:scale(.62);transform-origin:center}
+  .step{min-height:70vh}
+  .dots{display:none}
+  .deck{height:30rem}.card{transform:scale(.8)}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="wrap">
+  <a href="#top" id="top" class="logo ink">551 GROWTH LAB</a>
+  <nav aria-label="Main">
+    <a href="#creatives">Creatives</a>
+    <a href="#products">Products</a>
+    <a href="#contact" class="btn">Let's talk</a>
+  </nav>
+</header>
+
+<section class="wrap intro" aria-label="Intro">
+  <p class="kicker">SHOWCASE · 5 PRODUCTS</p>
+  <h1 class="display ink">EVERY PRODUCT,<br>ITS OWN WORLD.</h1>
+  <p class="lead" style="max-width:32rem">Scroll down: the color, the product and the story change with every brand.</p>
+  <span class="nudge" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12l7 7 7-7"/></svg></span>
+</section>
+
+<section class="wrap scrolly" aria-label="Scrolling products">
+  <div class="steps" id="steps"></div>
+  <div class="stage-col">
+    <div class="stage" id="stage">
+      <div id="words"></div>
+      <div class="disc" aria-hidden="true"></div>
+      <div class="orbit" aria-hidden="true"><span></span></div>
+      <div class="float" id="prods"></div>
+      <nav class="dots" id="dots" aria-label="Go to product"></nav>
+    </div>
+  </div>
+</section>
+
+<div class="marquee" aria-hidden="true"><div class="ink">AMARA · EZ BOMBS · THE PLUG · P&amp;J TRADING · PROPER WILD · AMARA · EZ BOMBS · THE PLUG · P&amp;J TRADING · PROPER WILD · AMARA · EZ BOMBS · THE PLUG · P&amp;J TRADING · PROPER WILD · AMARA · EZ BOMBS · THE PLUG · P&amp;J TRADING · PROPER WILD · </div></div>
+
+<section class="wrap creatives" id="creatives" aria-label="Creatives">
+  <div class="txt">
+    <p class="kicker">CREATIVES · <span id="cbrand">AMARA</span></p>
+    <h2 class="display ink">THREE IDEAS.<br>ONE PRODUCT.</h2>
+    <p class="lead" style="max-width:28rem">Hero, poster and grid for every product, in 4:5, 9:16 and 1:1. Pick a brand and a concept.</p>
+    <div class="pills" id="pills"></div>
+    <div class="tabs" id="tabs"></div>
+  </div>
+  <div class="deck" id="deck"><div class="disc" aria-hidden="true"></div></div>
+</section>
+
+<section class="catalog" id="products" aria-label="Products">
+  <div class="wrap">
+    <div class="head">
+      <h2 class="display">FIVE PRODUCTS, FIVE WORLDS</h2>
+      <p class="lead" style="max-width:24rem;font-size:17px;color:#4A4A4A">Click a card to jump back to the product's story.</p>
+    </div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<section class="contact" id="contact" aria-label="Contact">
+  <div class="wrap in">
+    <h2 class="display ink">WANT A SHOWCASE LIKE THIS FOR YOUR BRAND?</h2>
+    <p class="lead" style="max-width:34rem">Paid traffic, social media, AI video and branding for local businesses.</p>
+    <a href="#contact" class="btn" style="min-height:56px;padding:0 32px;font-size:16px">Let's talk</a>
+  </div>
+</section>
+
+<footer>© 2026 551 Growth Lab · Blumenau, Brazil</footer>
+
+<script>
+const P = [
+  { brand:'AMARA', word:'AMARA', id:'p-amara', key:'amara', line:'Organic Smoothie Melts', head:'Little snack.\nBig day.',
+    desc:'Organic fruit-and-yogurt snack that melts in your mouth, sized right for any bag.',
+    bg:'#FF585C', tint:'#FF7B7E', line2:'rgba(1,43,74,.22)', ink:'#01548B', body:'#012B4A', btnBg:'#01548B', btnFg:'#FFFFFF' },
+  { brand:'EZ BOMBS', word:'BIRRIA', id:'p-ezbombs', key:'ez', line:'Birria Bomb', head:'That\nfirst dip.',
+    desc:'Complete birria seasoning in a single bomb. Cook as directed on the pack and serve.',
+    bg:'#F2B50A', tint:'#F6C94A', line2:'rgba(26,16,0,.2)', ink:'#D81E1D', body:'#1A1000', btnBg:'#D81E1D', btnFg:'#FEF9EE' },
+  { brand:'THE PLUG', word:'PLUG', id:'p-theplug', key:'plug', line:'The Plug Drink', head:"Know what's\ninside.",
+    desc:'Plant-based drink with no caffeine and no added sugar.',
+    bg:'#004749', tint:'#0E5C5E', line2:'rgba(224,254,127,.25)', ink:'#E0FE7F', body:'#E9F6F6', btnBg:'#E0FE7F', btnFg:'#004749' },
+  { brand:'P&J TRADING', word:'SPRING', id:'p-pj', key:'pj', line:'Cherry Blossom Fragrance Oil', head:'Spring,\nbottled.',
+    desc:'100 ml fragrance oil for candles, soaps and diffusers.',
+    bg:'#FFFFED', tint:'#DCE8EE', line2:'rgba(35,31,31,.18)', ink:'#231F1F', body:'#231F1F', btnBg:'#231F1F', btnFg:'#FFFFED' },
+  { brand:'PROPER WILD', word:'WILD', id:'p-properwild', key:'pw', line:'Clean Energy Gummies', head:'Pocket\nenergy.',
+    desc:'Caffeine + L-theanine gummies to keep in your pocket. Contains caffeine.',
+    bg:'#A9F134', tint:'#BEF566', line2:'rgba(31,31,31,.2)', ink:'#1F1F1F', body:'#1F1F1F', btnBg:'#1F1F1F', btnFg:'#F7F4F1' },
+];
+const CONCEPTS = ['Hero: product + type', 'Poster: scene on a card', 'Grid: color mosaic'];
+const SLOT = [
+  { tf:'translateX(0) rotate(0deg) scale(1)', z:3 },
+  { tf:'translateX(44%) rotate(7deg) scale(.86)', z:2 },
+  { tf:'translateX(-44%) rotate(-7deg) scale(.86)', z:1 },
+];
+const cut = p => `assets/cut_${p.key}.webp`;
+const ad = (p, j) => `assets/ad_${p.key}_${j + 1}.webp`;
+const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+const $ = id => document.getElementById(id);
+
+$('steps').innerHTML = P.map((p, k) => `
+  <article class="step" id="${p.id}" data-k="${k}">
+    <p class="kicker">0${k + 1} / 05 · ${esc(p.brand)}</p>
+    <h2 class="display ink">${esc(p.head)}</h2>
+    <p style="margin:0;font-weight:700;font-size:16px">${esc(p.line)}</p>
+    <p class="lead" style="max-width:28rem">${esc(p.desc)}</p>
+    <div class="row"><a href="#creatives" class="btn" data-pick="${k}">See creatives</a><a href="#products" class="btn ghost">Catalog</a></div>
+  </article>`).join('');
+$('words').innerHTML = P.map(p => `<span class="word" aria-hidden="true">${esc(p.word)}</span>`).join('');
+$('prods').innerHTML = P.map(p => `<img class="prod" src="${cut(p)}" alt="${esc(p.brand)} – ${esc(p.line)}" loading="eager">`).join('');
+$('dots').innerHTML = P.map(p => `<a href="#${p.id}" aria-label="${esc(p.brand)}"></a>`).join('');
+$('pills').innerHTML = P.map((p, k) => `<button type="button" class="pill" data-pick="${k}">${esc(p.brand)}</button>`).join('');
+$('tabs').innerHTML = CONCEPTS.map((c, j) => `<button type="button" class="tab" data-deck="${j}"><b>0${j + 1}</b>${c}</button>`).join('');
+$('deck').insertAdjacentHTML('beforeend', P.map((p, k) => [0, 1, 2].map(j =>
+  `<img class="card" data-k="${k}" data-j="${j}" src="${ad(p, j)}" alt="Creative ${j + 1} for ${esc(p.brand)}" loading="lazy">`).join('')).join(''));
+$('grid').innerHTML = P.map((p, k) => `
+  <a href="#${p.id}" class="tile" style="background:${p.bg};color:${p.body}">
+    <span class="c" style="background:${p.tint}" aria-hidden="true"></span>
+    <span style="font-weight:800;font-size:12px;letter-spacing:.2em">0${k + 1} · ${esc(p.brand)}</span>
+    <img src="${cut(p)}" alt="${esc(p.brand)} – ${esc(p.line)}" loading="lazy">
+    <span style="display:flex;flex-direction:column;gap:6px">
+      <span style="font-family:Anton,sans-serif;font-size:24px;line-height:1.05;text-transform:uppercase;color:${p.ink}">${esc(p.line)}</span>
+      <span style="font-weight:600;font-size:14px">See the story →</span>
+    </span>
+  </a>`).join('');
+
+let cur = 0, deck = 0;
+function setProduct(i) {
+  cur = i; const p = P[i], r = document.documentElement.style;
+  r.setProperty('--bg', p.bg); r.setProperty('--tint', p.tint); r.setProperty('--line', p.line2);
+  r.setProperty('--ink', p.ink); r.setProperty('--body', p.body); r.setProperty('--btnBg', p.btnBg); r.setProperty('--btnFg', p.btnFg);
+  document.querySelector('meta[name=theme-color]')?.setAttribute('content', p.bg);
+  const mark = (sel) => document.querySelectorAll(sel).forEach((el, k) => {
+    el.classList.toggle('on', k === i); el.classList.toggle('before', k < i);
+  });
+  mark('.step'); mark('.word'); mark('.prod'); mark('.dots a'); mark('.pill');
+  document.querySelectorAll('.dots a').forEach((a, k) => a.toggleAttribute('aria-current', k === i));
+  document.querySelectorAll('.pill').forEach((b, k) => b.setAttribute('aria-pressed', k === i));
+  $('cbrand').textContent = p.brand;
+  renderDeck();
+}
+function renderDeck() {
+  document.querySelectorAll('.card').forEach(img => {
+    const k = +img.dataset.k, j = +img.dataset.j, on = k === cur, s = SLOT[(j - deck + 3) % 3];
+    img.style.opacity = on ? 1 : 0;
+    img.style.transform = on ? s.tf : 'translateY(60px) scale(.75)';
+    img.style.zIndex = on ? s.z : 0;
+  });
+  document.querySelectorAll('.tab').forEach((t, j) => { t.classList.toggle('on', j === deck); t.setAttribute('aria-pressed', j === deck); });
+}
+
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting) { const k = +e.target.dataset.k; if (k !== cur) setProduct(k); }
+}), { rootMargin: '-45% 0px -45% 0px', threshold: 0 });
+document.querySelectorAll('.step').forEach(s => io.observe(s));
+
+document.addEventListener('click', e => {
+  const pick = e.target.closest('[data-pick]'); if (pick) { setProduct(+pick.dataset.pick); deck = 0; renderDeck(); }
+  const d = e.target.closest('[data-deck]'); if (d) { deck = +d.dataset.deck; renderDeck(); resetTimer(); }
+});
+let timer; function resetTimer() { clearInterval(timer); timer = setInterval(() => { deck = (deck + 1) % 3; renderDeck(); }, 2600); }
+setProduct(0); resetTimer();
+</script>
+</body>
+</html>
